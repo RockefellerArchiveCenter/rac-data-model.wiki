@@ -1,0 +1,144 @@
+### RAC Collection (a pcdm:Collection)
+
+A Collection is a group of resources. Collections have descriptive metadata, access metadata, and may link to Objects and/or Collections. By default, member Objects and Collections are an unordered set, but can be ordered using the ORE Proxy class (see Ordering extension below).
+
+| Property | Range | Usage | Obligation |
+|----------|-------|-------|------------|
+| Title (dcterms:title) | xsd:string | Title of the collection being described. | min 1, max 1 |
+| Identifier (dc:identifier) | xsd:string | An alphanumeric identifier for the collection. | min 1, max 1 |
+| Level (rdfs:label) | xsd:string | Human readable string denoting the level of description for the collection. | min 1, max 1 |
+| Has Member/Relationship Type (pcdm:hasMember) | pcdm:Collection, pcdm:Object | Links to a related Object. Typically used to link to component parts. | min 0, max unbounded |
+| Related Objects (pcdm:hasMember) | pcdm:Object | Links to an Object that is related to the collection, but not a member of it. Typically used for documentation, thumbnails, etc. | min 0, max unbounded |
+| Creator (dcterms:creator) | dcterms:agent | Link to an existing dcterms:agent. The creators are the people, organizations, families, etc. responsible for creating the materials. | min 1, max unbounded |
+| Agent Link (dcterms:contributor, dcterms:subject) | dcterms:agent | Link to an existing pcdm:Agent. The linking syntax should indicate the role of the agent being linked. | min 0, max unbounded |
+| Terms Link (dcterms:subject, dcterms:spatial, dcterms:type, dcterms:format, etc.) | dcterms:location, skos:Concept, dcterms:MediaType, etc. | Link to an existing RAC Terms object. Terms are designed to describe the materials aggregated in the collection. | min 0, max unbounded |
+| Date Link (dcterms:date) | dcterms:PeriodOfTime | Link to an existing date object that describes the materials. | min 1, max unbounded |
+| Language Link (dcterms:language) | dcterms:LinguisticSystem | Link to an existing dcterms:LinguisticSystem. Language should describe the language of materials. | min 1, max ubounded |
+| Extent Link (dcterms:extent) | dcterms:SizeOrDuration | Link to an existing dcterms:SizeOrDuration. Extent describes the overall size of the collection. | min 1, max 1 |
+| Note Link (bf:note) | bf:Note | Link to an existing bf:note. Notes are human readable textual fields  | min 0, max unbounded |
+| Rights Link (dcterms:rights) | premis:File | Link to an existing premis:File detailing rights information. | min 1, max 1 |
+
+### RAC Object (a pcdm:Object)
+
+Text
+
+| Property | Range | Usage | Obligation |
+|----------|-------|-------|------------|
+| Title (dcterms:title) | xsd:string | Title of the collection being described. | min 1, max 1 |
+| Identifier (dc:identifier) | xsd:string | An alphanumeric identifier for the collection. | min 1, max 1 |
+| Collection Aggregation (dcterms:isPartOf) | pcdm:Collection | Links to a collection in which the object is part of. | min 0, max unbounded |
+| Has File (pcdm:hasFile) | pcdm:File | Links to a File contained by this Object. | min 0, max unbounded |
+| Has Member/Relationship Type (pcdm:hasMember) | pcdm:Object | Links to a related Object. Typically used to link to component parts. | min 0, max unbounded |
+| Related Objects (pcdm:hasMember) | pcdm:Object | Links to an Object that is related to the collection, but not a member of it. Typically used for documentation, thumbnails, etc. | min 0, max unbounded |
+| Has File (pcdm:hasFile) | pcdm:File | Links to a File contained by this Object. | min 0, max unbounded |
+| Agent Link (dcterms:contributor, dcterms:subject) | dcterms:agent | Link to an existing pcdm:Agent. The linking syntax should indicate the role of the agent being linked. | min 0, max unbounded |
+| Terms Link (dcterms:subject, dcterms:spatial, dcterms:type, dcterms:format, etc.) | dcterms:location, skos:Concept, dcterms:MediaType, etc. | Link to an existing RAC Terms object. Terms are designed to describe the materials aggregated in the collection. | min 0, max unbounded |
+| Date Link (dcterms:date) | dcterms:PeriodOfTime | Link to an existing date object that describes the materials. | min 1, max unbounded |
+| Language Link (dcterms:language) | dcterms:LinguisticSystem | Link to an existing dcterms:LinguisticSystem. Language should describe the language of materials. | min 1, max ubounded |
+| Extent Link (dcterms:extent) | dcterms:SizeOrDuration | Link to an existing dcterms:SizeOrDuration. Extent describes the overall size of the collection. | min 1, max 1 |
+| Note Link (bf:note) | bf:Note | Link to an existing bf:note. Notes are human readable textual fields  | min 0, max unbounded |
+| Rights Link (dcterms:rights) | premis:File | Link to an existing premis:File detailing rights information. | min 1, max 1 |
+
+### RAC File (a pcdm:File)
+
+Text
+
+| Property | Range | Usage | Obligation |
+|----------|-------|-------|------------|
+| Title (rdfs:label) | xsd:string | A human-readable label for the file. | min 1, max 1 |
+| Format (dc:format) | xsd:string | File format of the item. Preferred values are standard MIME Types | min 1, max 1 |
+| Identifier (dc:identifier) | xsd:string | A unique identifier for the file. | min 1, max 1 |
+| URI (edm:uri) | rdfs:Literal | A universal resource identifier for the digital file. | min 1, max 1 |
+
+### RAC Agent (a dcterms:agent)
+
+Text
+
+| Property | Range | Usage | Obligation |
+|----------|-------|-------|------------|
+| Name (foaf:name, foaf:organization) | xsd:string | The name of the Person or Organization | min 1, max 1 |
+| Source & Source ID (rdf:value) | rdfs:Literal, xsd:string | The Source and Source ID of the agent. The value of rdf:value should include the source prefix and id of the agent, for instance: loc:n84042461. For local, use "local" as the value. | min 1, max 1 |
+
+### RAC Terms (a dcterms:location, skos:Concept, etc.)
+
+Text
+
+| Property | Range | Usage | Obligation |
+|----------|-------|-------|------------|
+| Source & Source ID (rdf:value) | rdfs:Literal, xsd:string | The Source and Source ID of the term. The value of rdf:value should include the source prefix and id of the term, for instance: tgn:7007568. For local, use "local" as the value. | min 1, max 1 |
+| Preferred Label (skos:prefLabel) | xsd:string | A textual representation of the preferred label for the term referenced in the source and source ID. Example: "New York (state)". | min 1, max 1 |
+
+### RAC Notes (a bf:note)
+
+Text
+
+| Property | Range | Usage | Obligation |
+|----------|-------|-------|------------|
+| Type (bf:noteType) | xsd:string | The type of note. Preferred values are EAD note types. | min 1, max 1 |
+| Content (rdfs:label) | xsd:string | The note content. | min 1, max 1 |
+
+### RAC Language (a dcterms:LinguisticSystem)
+
+Text
+
+| Property | Range | Usage | Obligation |
+|----------|-------|-------|------------|
+| Code (rdf:vale) | xsd:string | Code indicating language. Use standards like ISO 639-1, 639-2, and 15924. | min 1, max 1 |
+| Expression (rdfs:label) | xsd:string | Textual expression of the language code. | min 1, max 1 |
+
+### RAC Extent (a dcterms:SizeOrDuration)
+
+Text
+
+| Property | Range | Usage | Obligation |
+|----------|-------|-------|------------|
+| Value (rdf:value) | xsd:integer| Numeric indicator of extent size. | min 1, max 1 |
+| Type (rdfs:label) | xsd:string | Textual indication of extent units. | min 1, max 1 |
+
+### RAC Date (a dcterms:PeriodOfTime)
+
+Text
+
+| Property | Range | Usage | Obligation |
+|----------|-------|-------|------------|
+| Date (rdf:value) | xsd:date | Numerical start and end date separated by a slash. Example: 1800/1880. | min 1, max 1 |
+| Date Expression (rdfs:label) | xsd:string | Textual expression of the dates. Example: 1800 - 1880. | min 1, max 1 |
+
+### RAC Rights (a premis:File)
+
+Text
+
+| Property | Range | Usage | Obligation |
+|----------|-------|-------|------------|
+| Rights Status (premis:hasRightsStatus) | copStatus:cpr | Link to a PREMIS-compliant rights status. | min 1, max 1 |
+| Rights Basis (dcterms:rights) | premis:Copyright, premis:License, premis:Statute, premis:Other | Link to a PREMIS-compliant rights basis. | min 1, max 1 |
+
+#### RAC Rights Status
+
+Text
+
+| Property | Range | Usage | Obligation |
+|----------|-------|-------|------------|
+| Start Date (premis:startDate) | xsd:date | Status start date. | min 1, max 1 |
+| End Date (premis:endDate) | xsd:date | Status end date. If open, use "Open". | min 1, max 1 |
+| Rights Basis (premis:hasBasis) | rdfs:Literal | Link to a PREMIS-compliant rights basis. Example: a premis:Copyright. | min 1, max 1 |
+
+#### RAC Rights Basis
+
+Text
+
+| Property | Range | Usage | Obligation |
+|----------|-------|-------|------------|
+| Jurisdiction (premis:hasJurisdiction) | xsd:string | Indication of the jurisdiction to which the basis applies. Choose from ISO 3166. | min 1, max 1 |
+| Rights Note (premis:hasNote) | xsd:string | Free text note explaining the rights information. | min 1, max 1 |
+| Allows (premis:allows) | premis:Rule | Link to a PREMIS-compliant rules object detailing the actions granted. | min 1, max 1 |
+| Prohibits (premis:prohibits) | premis:Rule | Link to a PREMIS-compliant rules object detailing the prohibited actions. | min 1, max 1 |
+
+#### RAC Rights Rules (a premis:Rule)
+
+Text
+
+| Property | Range | Usage | Obligation |
+|----------|-------|-------|------------|
+| Act (premis:act) | acGranted:del, acGranted:dis, acGranted:mod, acGranted:mig, acGranted:rep, acGranted:use | PREMIS actions granted. Use vocabulary from <http://id.loc.gov/vocabulary/preservation/actionsGranted.html> | min 1, max unbounded |
+| Rights Basis (premis:hasBasis) | rdfs:Literal | Link to a PREMIS-compliant rights status. Example: a premis:Copyright. | min 1, max 1 |
