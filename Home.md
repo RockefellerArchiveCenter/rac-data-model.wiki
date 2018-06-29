@@ -13,14 +13,14 @@ A Collection is a group of resources. Collections may have descriptive and acces
 | Title (dcterms:title) | xsd:string | Title of the collection being described. | min 1, max 1 |
 | Identifier (dc:identifier) | xsd:string | An alphanumeric identifier for the collection. | min 1, max 1 |
 | Level (rdfs:label) | xsd:string | Human readable string denoting the level of description for the collection. | min 1, max 1 |
-| Has Member/Relationship Type (pcdm:hasMember) | pcdm:Collection, pcdm:Object | Links to a related Object. Typically used to link to component parts. | min 0, max unbounded |
+| Has Member/ Relationship Type (pcdm:hasMember) | pcdm:Collection, pcdm:Object | Links to a related Object. Typically used to link to component parts. | min 0, max unbounded |
 | Related Objects (pcdm:hasMember) | pcdm:Object | Links to an Object that is related to the collection, but not a member of it. Typically used for documentation, thumbnails, etc. | min 0, max unbounded |
 | Creator (dcterms:creator) | dcterms:agent | Link to an existing dcterms:agent. The creators are the people, organizations, families, etc. responsible for creating the materials. | min 1, max unbounded |
 | Agent Link (dcterms:contributor, dcterms:subject) | dcterms:agent | Link to an existing pcdm:Agent. The linking syntax should indicate the role of the agent being linked. | min 0, max unbounded |
 | Terms Link (dcterms:subject, dcterms:spatial, dcterms:type, dcterms:format, etc.) | dcterms:location, skos:Concept, dcterms:MediaType, etc. | Link to an existing RAC Terms object. Terms are designed to describe the materials aggregated in the collection. | min 0, max unbounded |
-| Date Link (dcterms:date) | dcterms:PeriodOfTime | Link to an existing date object that describes the materials. | min 1, max unbounded |
-| Language Link (dcterms:language) | dcterms:LinguisticSystem | Link to an existing dcterms:LinguisticSystem. Language should describe the language of materials. | min 1, max ubounded |
-| Extent Link (dcterms:extent) | dcterms:SizeOrDuration | Link to an existing dcterms:SizeOrDuration. Extent describes the overall size of the collection. | min 1, max 1 |
+| Date Link (dcterms:date) | dcterms: PeriodOfTime | Link to an existing date object that describes the materials. | min 1, max unbounded |
+| Language Link (dcterms:language) | dcterms: LinguisticSystem | Link to an existing dcterms:LinguisticSystem. Language should describe the language of materials. | min 1, max ubounded |
+| Extent Link (dcterms:extent) | dcterms: SizeOrDuration | Link to an existing dcterms:SizeOrDuration. Extent describes the overall size of the collection. | min 1, max 1 |
 | Note Link (bf:note) | bf:Note | Link to an existing bf:note. Notes are human readable textual fields  | min 0, max unbounded |
 | Rights Link (dcterms:rights) | premis:File | Link to an existing premis:File detailing rights information. | min 1, max 1 |
 
