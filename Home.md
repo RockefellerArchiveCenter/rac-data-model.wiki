@@ -1,6 +1,12 @@
+# RAC Data Model
+
+## Scope
+
+This model draws heavily from the work of the PCDM community, as well as others. It is primarily designed with Fedora in mind, but it is probably extendable to other repositories. For more information about the development of the model, please read [this blog post](http://blog.rockarch.org/?p=1969).
+
 ### RAC Collection (a pcdm:Collection)
 
-A Collection is a group of resources. Collections have descriptive metadata, access metadata, and may link to Objects and/or Collections. By default, member Objects and Collections are an unordered set, but can be ordered using the ORE Proxy class (see Ordering extension below).
+A Collection is a group of resources. Collections may have descriptive and access metadata, and may link to Objects and/or Collections. In general, an RAC collection will be an aggregation of archival materials, but it may be extended for other use cases.
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
@@ -20,7 +26,7 @@ A Collection is a group of resources. Collections have descriptive metadata, acc
 
 ### RAC Object (a pcdm:Object)
 
-Text
+An Object is a singular intellectual entity. Objects may have descriptive and access metadata, may link to Objects and/or Collections, may contain files and other Objects as member parts. Each level of a work is therefore represented by an Object instance, and is capable of standing on its own, being linked to or from Collections and other Objects.
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
@@ -41,7 +47,7 @@ Text
 
 ### RAC File (a pcdm:File)
 
-Text
+A File is a sequence of binary data and is described by some accompanying metadata. The RAC data model applies minimal technical metadata to files, with linked object expected to hold descriptive metadata. Files MUST be contained by exactly one Object.
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
