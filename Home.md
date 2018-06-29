@@ -146,5 +146,5 @@ Text
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
-| Act (premis:act) | acGranted:del, acGranted:dis, acGranted:mod, acGranted:mig, acGranted:rep, acGranted:use | PREMIS actions granted. Use vocabulary from <http://id.loc.gov/vocabulary/preservation/actionsGranted.html> | min 1, max unbounded |
+| Act (premis:act) | acGranted:del, acGranted:dis, acGranted:mod, acGranted:mig, acGranted:rep, acGranted:use | PREMIS actions granted. Use vocabulary from [actionsGranted](http://id.loc.gov/vocabulary/preservation/actionsGranted.html) | min 1, max unbounded |
 | Rights Basis (premis:hasBasis) | rdfs:Literal | Link to a PREMIS-compliant rights status. Example: a premis:Copyright. | min 1, max 1 |
