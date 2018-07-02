@@ -58,7 +58,7 @@ A File is a sequence of binary data and is described by some accompanying metada
 
 ### RAC Agent (a dcterms:agent)
 
-Text
+An agent is a person, family, or organization that is related to a collection or object. Agents can be assigned different roles depending on their relationship to the materials. 
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
@@ -67,7 +67,7 @@ Text
 
 ### RAC Terms (a dcterms:location, skos:Concept, etc.)
 
-Text
+A term is descriptive object that acts as an entry point to a collection or object. Terms can be subjects, geographic locations, genre/formats, or more. 
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
@@ -76,7 +76,7 @@ Text
 
 ### RAC Notes (a bf:note)
 
-Text
+A free text note object. Designed for archival notes, the preferred value of the bf:noteTypes are EAD note types. Notes add descriptive, administrative, or technical context to collections or objects.
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
@@ -85,7 +85,7 @@ Text
 
 ### RAC Language (a dcterms:LinguisticSystem)
 
-Text
+The language, or languages, of the materials in a collection or object.
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
@@ -94,7 +94,7 @@ Text
 
 ### RAC Extent (a dcterms:SizeOrDuration)
 
-Text
+An object detailing the size or duration of a collection or object.
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
@@ -103,7 +103,7 @@ Text
 
 ### RAC Date (a dcterms:PeriodOfTime)
 
-Text
+Dates associated with the materials in a collection or object. Generally used to describe creation of materials.
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
@@ -112,7 +112,7 @@ Text
 
 ### RAC Rights (a premis:File)
 
-Text
+An object that details the information in a PREMIS-compliant rights statement.
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
@@ -120,8 +120,6 @@ Text
 | Rights Basis (dcterms:rights) | premis:Copyright, premis:License, premis:Statute, premis:Other | Link to a PREMIS-compliant rights basis. | min 1, max 1 |
 
 #### RAC Rights Status
-
-Text
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
@@ -131,8 +129,6 @@ Text
 
 #### RAC Rights Basis
 
-Text
-
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
 | Jurisdiction (premis:hasJurisdiction) | xsd:string | Indication of the jurisdiction to which the basis applies. Choose from ISO 3166. | min 1, max 1 |
@@ -141,8 +137,6 @@ Text
 | Prohibits (premis:prohibits) | premis:Rule | Link to a PREMIS-compliant rules object detailing the prohibited actions. | min 1, max 1 |
 
 #### RAC Rights Rules (a premis:Rule)
-
-Text
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
