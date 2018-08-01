@@ -12,7 +12,7 @@ A Collection is a group of resources. Collections may have descriptive and acces
 |----------|-------|-------|------------|
 | Title (dcterms:title) | xsd:string | Title of the collection being described. | min 1, max 1 |
 | Identifier (dc:identifier) | xsd:string | An alphanumeric identifier for the collection. | min 1, max 1 |
-| Level (rdfs:label) | xsd:string | Human readable string denoting the level of description for the collection. | min 1, max 1 |
+| Level (oad:has_level) | oad:levelOfDescription | Human readable string denoting the level of description for the collection. | min 1, max 1 |
 | Has Member/ Relationship Type (pcdm:hasMember) | pcdm:Collection, pcdm:Object | Links to a related Object. Typically used to link to component parts. | min 0, max unbounded |
 | Related Objects (pcdm:hasMember) | pcdm:Object | Links to an Object that is related to the collection, but not a member of it. Typically used for documentation, thumbnails, etc. | min 0, max unbounded |
 | Creator (dcterms:creator) | dcterms:agent | Link to an existing dcterms:agent. The creators are the people, organizations, families, etc. responsible for creating the materials. | min 1, max unbounded |
@@ -35,7 +35,7 @@ An Object is a singular intellectual entity. Objects may have descriptive and ac
 | Collection Aggregation (dcterms:isPartOf) | pcdm:Collection | Links to a collection in which the object is part of. | min 0, max unbounded |
 | Has File (pcdm:hasFile) | pcdm:File | Links to a File contained by this Object. | min 0, max unbounded |
 | Has Member/ Relationship Type (pcdm:hasMember) | pcdm:Object | Links to a related Object. Typically used to link to component parts. | min 0, max unbounded |
-| Related Objects (pcdm:hasMember) | pcdm:Object | Links to an Object that is related to the collection, but not a member of it. Typically used for documentation, thumbnails, etc. | min 0, max unbounded |
+| Related Objects (pcdm:hasRelatedObject ) | pcdm:Object | Links to an Object that is related to the collection, but not a member of it. Typically used for documentation, thumbnails, etc. | min 0, max unbounded |
 | Has File (pcdm:hasFile) | pcdm:File | Links to a File contained by this Object. | min 0, max unbounded |
 | Agent Link (dcterms:contributor, dcterms:subject) | dcterms:agent | Link to an existing pcdm:Agent. The linking syntax should indicate the role of the agent being linked. | min 0, max unbounded |
 | Terms Link (dcterms:subject, dcterms:spatial, dcterms:type, dcterms:format, etc.) | dcterms:location, skos:Concept, dcterms: MediaType, etc. | Link to an existing RAC Terms object. Terms are designed to describe the materials aggregated in the collection. | min 0, max unbounded |
@@ -54,7 +54,7 @@ A File is a sequence of binary data and is described by some accompanying metada
 | Title (rdfs:label) | xsd:string | A human-readable label for the file. | min 1, max 1 |
 | Format (dc:format) | xsd:string | File format of the item. Preferred values are standard MIME Types | min 1, max 1 |
 | Identifier (dc:identifier) | xsd:string | A unique identifier for the file. | min 1, max 1 |
-| URI (edm:uri) | rdfs:Literal | A universal resource identifier for the digital file. | min 1, max 1 |
+| URI (owl:sameAs) | rdf:resource | A universal resource identifier for the digital file. | min 1, max 1 |
 
 ### RAC Agent (a dcterms:agent)
 
@@ -74,9 +74,9 @@ A term is descriptive object that acts as an entry point to a collection or obje
 | Source & Source ID (rdf:value) | rdfs:Literal, xsd:string | The Source and Source ID of the term. The value of rdf:value should include the source prefix and id of the term, for instance: tgn:7007568. For local, use "local" as the value. | min 1, max 1 |
 | Preferred Label (skos:prefLabel) | xsd:string | A textual representation of the preferred label for the term referenced in the source and source ID. Example: "New York (state)". | min 1, max 1 |
 
-### RAC Notes (a bf:note)
+### RAC Notes (a oad:uod)
 
-A free text note object. Designed for archival notes, the preferred value of the bf:noteTypes are EAD note types. Notes add descriptive, administrative, or technical context to collections or objects.
+A free text note object. Designed for archival notes. Notes add descriptive, administrative, or technical context to collections or objects.
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
@@ -89,7 +89,7 @@ The language, or languages, of the materials in a collection or object.
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
-| Code (rdf:vale) | xsd:string | Code indicating language. Use standards like ISO 639-1, 639-2, and 15924. | min 1, max 1 |
+| Identifier (dc:identifier) | rdf:resource | URI linking to language code. Use standards like ISO 639-1, 639-2, and 639-3. | min 1, max 1 |
 | Expression (rdfs:label) | xsd:string | Textual expression of the language code. | min 1, max 1 |
 
 ### RAC Extent (a dcterms:SizeOrDuration)
