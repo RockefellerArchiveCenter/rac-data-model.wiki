@@ -12,6 +12,7 @@
 @prefix pcdm: <http://pcdm.org/models#>.
 @prefix owl: <https://www.w3.org/TR/owl-ref/#>.
 @prefix edm: <http://www.europeana.eu/schemas/edm/>.
+@prefix oad: <http://lod.xdams.org/reload/oad/html>.
 @prefix premis: <http://id.loc.gov/vocabulary/preservation/> .
 
 <!--AGENTS--!>
@@ -95,7 +96,7 @@
 <http://example.org/Object1> a pcdm:Object ;
   dcterms:title "Series 1" ;
   dc:identifier "ref0001" ;
-  rdfs:label "series" ;
+  oad:has_level oad:levelOfDescription "series" ;
   dcterms:date <http://example.org/Date> ;
   dcterms:isPartOf <http://example.org/Collection> ;
   pcdm:hasFile <http://example.org/File> ;
@@ -105,7 +106,7 @@
   dcterms:title "Series 2" ;
   dc:identifier "ref0002" ;
   dcterms:spatial <http://example.org/Geographic>
-  rdfs:label "series" ;
+  oad:has_level oad:levelOfDescription "series" ;
   dcterms:isPartOf <http://example.org/Collection> .
 
 <!--COLLECTION--!>
@@ -115,7 +116,7 @@
   dcterms:title "Collection 1" ;
   dc:identifier "FA001" ;
   dcterms:date <http://example.org/Date> ;
-  rdfs:label "collection" ;
+  oad:has_level oad:levelOfDescription "collection" ; ;
   dcterms:language <http://example.org/Language> ;
   dcterms:extent <http://example.org/Extent> ;
   bf:note <http://example.org/Note> ;
