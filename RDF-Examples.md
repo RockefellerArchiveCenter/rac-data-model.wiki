@@ -26,9 +26,9 @@
   foaf:organization "Rockefeller Brothers Fund" .
 
 <!--NOTES--!>
-<http://example.org/Note> a bf:Note ;
-  bf:noteType "scopecontent" ;
-  rdfs:label "Scope and Contents note" .
+<http://example.org/Note1> a oad:scopeAndContent "scopecontent" .
+
+<http://example.org/Note2> a oad:administrativeBiographicalHistory "Bioghist note" .
 
 <!--TERMS--!>
 <http://example.org/Geographic> a dcterms:location ;
@@ -55,7 +55,7 @@
 
 <!--LANGUAGE--!>
 <http://example.org/Language> a dcterms:LinguisticSystem ;
-  rdf:value "en" ;
+  rdf:resource <http://id.loc.gov/vocabulary/iso639-1/en> ;
   rdfs:label "English" .
 
 <!--Rights--!>
@@ -90,7 +90,7 @@
   dcterms:extent "http://example.org/Extent2"
   dc:identifier "pdf0001" ;
   rdfs:label "Grant Number 0001"
-  edm:uri "http://example.org/File:pdf001" .
+  owl:sameAs "http://example.org/File:pdf001" .
 
 <!--OBJECT--!>
 <http://example.org/Object1> a pcdm:Object ;
@@ -119,7 +119,8 @@
   oad:has_level oad:levelOfDescription:"collection" ;
   dcterms:language <http://example.org/Language> ;
   dcterms:extent <http://example.org/Extent> ;
-  bf:note <http://example.org/Note> ;
+  oad:uod <http://example.org/Note1> ;
+  oad:uod oad:has_administrativeBiographicalHistory <http://example.org/Note2> ;
   dcterms:rights <http://example.org/RightsStatement> ;
   dcterms:subject <http://example.org/Subject> ;
   pcdm:hasMember <http://example.org/Object1>, <http://example.org/Object2> .
