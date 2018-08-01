@@ -96,7 +96,7 @@
 <http://example.org/Object1> a pcdm:Object ;
   dcterms:title "Series 1" ;
   dc:identifier "ref0001" ;
-  oad:has_level oad:levelOfDescription "series" ;
+  oad:has_level oad:levelOfDescription:"series" ;
   dcterms:date <http://example.org/Date> ;
   dcterms:isPartOf <http://example.org/Collection> ;
   pcdm:hasFile <http://example.org/File> ;
@@ -106,7 +106,7 @@
   dcterms:title "Series 2" ;
   dc:identifier "ref0002" ;
   dcterms:spatial <http://example.org/Geographic>
-  oad:has_level oad:levelOfDescription "series" ;
+  oad:has_level oad:levelOfDescription:"series" ;
   dcterms:isPartOf <http://example.org/Collection> .
 
 <!--COLLECTION--!>
@@ -116,7 +116,7 @@
   dcterms:title "Collection 1" ;
   dc:identifier "FA001" ;
   dcterms:date <http://example.org/Date> ;
-  oad:has_level oad:levelOfDescription "collection" ; ;
+  oad:has_level oad:levelOfDescription:"collection" ;
   dcterms:language <http://example.org/Language> ;
   dcterms:extent <http://example.org/Extent> ;
   bf:note <http://example.org/Note> ;
