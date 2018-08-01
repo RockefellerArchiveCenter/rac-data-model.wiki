@@ -74,14 +74,21 @@ A term is descriptive object that acts as an entry point to a collection or obje
 | Source & Source ID (rdf:value) | rdfs:Literal, xsd:string | The Source and Source ID of the term. The value of rdf:value should include the source prefix and id of the term, for instance: tgn:7007568. For local, use "local" as the value. | min 1, max 1 |
 | Preferred Label (skos:prefLabel) | xsd:string | A textual representation of the preferred label for the term referenced in the source and source ID. Example: "New York (state)". | min 1, max 1 |
 
-### RAC Notes (a oad:uod)
+### RAC Notes (an oad:uod)
 
 A free text note object. Designed for archival notes. Notes add descriptive, administrative, or technical context to collections or objects.
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
-| Type (bf:noteType) | xsd:string | The type of note. Preferred values are EAD note types. | min 1, max 1 |
-| Content (rdfs:label) | xsd:string | The note content. | min 1, max 1 |
+| Accruals (oad:accruals) | xsd:string | Accruals note. | min 0, max unbounded |
+| Acquisition (oad:immediateSourceOfAcquisitionOrTransfer) | xsd:string | Acquisitions or Transfer note. | min 0, max unbounded |
+| Administrative Biog/Hist (oad:has_administrativeBiographicalHistory) | oad:administrativeBiographicalHistory | Administrative / Biographical history note. | min 0, max unbounded |
+| Archivists Note (oad:archivistsNote) | xsd:string | General note from the an Archivist. | min 0, max unbounded |
+| Conditions Governing Access (oad:conditionsGoverningAccess) | xsd:string | Conditions Governing Access note. | min 0, max unbounded |
+| Conditions Governing Use (oad:conditionsGoverningReproduction) | xsd:string | Conditions Governing Use note. | min 0, max unbounded |
+| Existence and Location of Originals (oad:existenceAndLocationOfOriginals) | xsd:string | Note detailing the existence and location of originals | min 0, max unbounded |
+| File Plan (oad:has_filePlan) | oad:filePlan | File Plan note. | min 0, max unbounded |
+| Scope and Contents (oad:scopeAndContent) | xsd:string | Scope and Contents note. | min 0, max unbounded |
 
 ### RAC Language (a dcterms:LinguisticSystem)
 
