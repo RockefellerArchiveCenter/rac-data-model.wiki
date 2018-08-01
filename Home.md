@@ -81,12 +81,12 @@ A free text note object. Designed for archival notes. Notes add descriptive, adm
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
 | Accruals (oad:accruals) | xsd:string | Accruals note. | min 0, max unbounded |
-| Acquisition (oad:immediateSourceOfAcquisitionOrTransfer) | xsd:string | Acquisitions or Transfer note. | min 0, max unbounded |
-| Administrative Biog/Hist (oad:has_administrativeBiographicalHistory) | oad:administrativeBiographicalHistory | Administrative / Biographical history note. | min 0, max unbounded |
+| Acquisition (oad: immediateSourceOfAcquisitionOrTransfer) | xsd:string | Acquisitions or Transfer note. | min 0, max unbounded |
+| Administrative Biog/Hist (oad: has_administrativeBiographicalHistory) | oad: administrativeBiographicalHistory | Administrative / Biographical history note. | min 0, max unbounded |
 | Archivists Note (oad:archivistsNote) | xsd:string | General note from the an Archivist. | min 0, max unbounded |
-| Conditions Governing Access (oad:conditionsGoverningAccess) | xsd:string | Conditions Governing Access note. | min 0, max unbounded |
-| Conditions Governing Use (oad:conditionsGoverningReproduction) | xsd:string | Conditions Governing Use note. | min 0, max unbounded |
-| Existence and Location of Originals (oad:existenceAndLocationOfOriginals) | xsd:string | Note detailing the existence and location of originals | min 0, max unbounded |
+| Conditions Governing Access (oad: conditionsGoverningAccess) | xsd:string | Conditions Governing Access note. | min 0, max unbounded |
+| Conditions Governing Use (oad: conditionsGoverningReproduction) | xsd:string | Conditions Governing Use note. | min 0, max unbounded |
+| Existence and Location of Originals (oad: existenceAndLocationOfOriginals) | xsd:string | Note detailing the existence and location of originals | min 0, max unbounded |
 | File Plan (oad:has_filePlan) | oad:filePlan | File Plan note. | min 0, max unbounded |
 | Scope and Contents (oad:scopeAndContent) | xsd:string | Scope and Contents note. | min 0, max unbounded |
 
