@@ -122,7 +122,7 @@ An object that details the information in a PREMIS-compliant rights statement.
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
-| Rights Status (premis:hasRightsStatus) | copStatus:cpr | Link to a PREMIS-compliant rights status. | min 1, max 1 |
+| Rights Status (premis:hasRightsStatus) | copStatus:cpr, copStatus:pub, copStatus:unk | Link to a PREMIS-compliant rights status. | min 1, max 1 |
 | Rights Basis (dcterms:rights) | premis:Copyright, premis:License, premis:Statute, premis:Other | Link to a PREMIS-compliant rights basis. | min 1, max 1 |
 
 #### RAC Rights Status (a copStatus)
@@ -137,10 +137,12 @@ An object that details the information in a PREMIS-compliant rights statement.
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
-| Jurisdiction (premis:hasJurisdiction) | xsd:string | Indication of the jurisdiction to which the basis applies. Choose from ISO 3166. | min 1, max 1 |
+| Statute Citation (premis:hasCitation) | xsd:string | A citation, URI, or other reference to the statute related to this Rights Statement. | Only appears on Statute: min 1, max 1 |
+| License Terms (premis:hasTerms) | xsd:string | A statement (actual text snippet or summary) of the permissions granted in the license. | Only appears on License: min 1, max 1 |
+| Jurisdiction (premis:hasJurisdiction) | xsd:string | Indication of the jurisdiction to which the basis applies. Choose from ISO 3166. | Only appears on Copyright: min 1, max 1 |
 | Rights Note (premis:hasNote) | xsd:string | Free text note explaining the rights information. | min 1, max 1 |
-| Allows (premis:allows) | premis:Rule | Link to a PREMIS-compliant rules object detailing the actions granted. | min 1, max 1 |
-| Prohibits (premis:prohibits) | premis:Rule | Link to a PREMIS-compliant rules object detailing the prohibited actions. | min 1, max 1 |
+| Allows (premis:allows) | premis:Rule | Link to a PREMIS-compliant rules object detailing the actions granted. | min 1, max unbounded |
+| Prohibits (premis:prohibits) | premis:Rule | Link to a PREMIS-compliant rules object detailing the prohibited actions. | min 1, max unbounded |
 
 #### RAC Rights Rules (a premis:Rule)
 
