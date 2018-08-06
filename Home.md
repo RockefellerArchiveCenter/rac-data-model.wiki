@@ -125,7 +125,7 @@ An object that details the information in a PREMIS-compliant rights statement.
 | Rights Status (premis:hasRightsStatus) | copStatus:cpr | Link to a PREMIS-compliant rights status. | min 1, max 1 |
 | Rights Basis (dcterms:rights) | premis:Copyright, premis:License, premis:Statute, premis:Other | Link to a PREMIS-compliant rights basis. | min 1, max 1 |
 
-#### RAC Rights Status
+#### RAC Rights Status (a copStatus)
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
@@ -133,7 +133,7 @@ An object that details the information in a PREMIS-compliant rights statement.
 | End Date (premis:endDate) | xsd:date | Status end date. If open, use "Open". | min 1, max 1 |
 | Rights Basis (premis:hasBasis) | rdfs:Literal | Link to a PREMIS-compliant rights basis. Example: a premis:Copyright. | min 1, max 1 |
 
-#### RAC Rights Basis
+#### RAC Rights Basis (a premis:Copyright, premis:InstitutionalPolicy, premis:License, premis:Statute)
 
 | Property | Range | Usage | Obligation |
 |----------|-------|-------|------------|
